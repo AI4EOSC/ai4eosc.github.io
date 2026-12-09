@@ -135,7 +135,7 @@
 	--page-max: 77.65rem; /* = 1320px at the default size; grows with the root size on big screens */
 	--marquee-height: 10.6rem;
 	--gutter: clamp(0.9412rem, 2.5vw, 1.9rem); /* side margin between viewport and page containers */
-	--nav-inset: clamp(0.4706rem, 1.6vw, 1.75rem); /* navbar sits this far inside the page container, as it does on wide screens */
+	--nav-inset: clamp(1.1765rem, 1.6vw, 1.75rem); /* navbar sits this far inside the page container, as it does on wide screens */
 	--nav-offset: 5.9rem; /* navbar margin + nav-row height, in rem because the navbar is */
 
 	/* -- Fluid type: scales smoothly with the viewport instead of jumping at breakpoints */
