@@ -562,7 +562,7 @@ const jsonLd = {
     .related-grid { grid-template-columns: 1fr; }
     .rel-image { height: auto; aspect-ratio: 3 / 1; }
     .rel-item { border-top: 1px solid var(--card-border); }
-    .rel-item .rel-body { padding: 1.4118rem 0; background-image: none; }
+    .rel-item:nth-child(n) .rel-body { padding: 1.4118rem 0; background-image: none; } /* nth-child: must outrank the desktop separator rule */
   }
 
   @media (max-width: 640px) {
