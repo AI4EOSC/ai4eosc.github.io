@@ -1,0 +1,37 @@
+name: Content PR
+
+# Pages CMS edits go to the `content` branch; they are published by merging its PR into main.
+on:
+  push:
+    branches: [main, content]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  open-pr:
+    if: github.ref_name == 'content'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request if there is none
+        run: |
+          open=$(gh pr list --base main --head content --state open --json number --jq length)
+          ahead=$(gh api "repos/$GH_REPO/compare/main...content" --jq '.files | length')
+          if [ "$open" = 0 ] && [ "$ahead" != 0 ]; then
+            gh pr create --base main --head content \
+              --title "content: updates from Pages CMS" \
+              --body "Changes made in Pages CMS. Merging this pull request publishes them."
+          fi
+
+  # Keeps editors working on top of what is published. Fails on conflicts, to be solved by hand.
+  sync:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge main into content
+        run: gh api "repos/$GH_REPO/merges" -f base=content -f head=main
