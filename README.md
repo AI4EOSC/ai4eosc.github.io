@@ -32,9 +32,9 @@ npm run astro check  # TypeScript type checking
 
 Stories, projects, communities, gateways and products can be edited at [app.pagescms.org](https://app.pagescms.org). The form fields are defined in `.pages.yml`; keep it in sync with `src/content.config.ts`.
 
-1. Open this repository and select the `content` branch. Saving on `main` publishes immediately.
-2. Edit and save. A pull request to `main` is opened automatically.
-3. Merge the pull request to publish. Do not delete the `content` branch.
+1. Open this repository and, from `main`, create a branch named `content/<short-description>`. Saving directly on `main` publishes immediately.
+2. Edit and save. A pull request to `main` is opened automatically; later saves are added to it.
+3. Merge the pull request to publish, then delete the branch.
 
 Site content is split into three layers based on how often it changes.
 
