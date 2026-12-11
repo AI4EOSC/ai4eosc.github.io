@@ -32,6 +32,8 @@ jobs:
 
   deploy:
     needs: build
+    # one deployment at a time, so two merges in a row cannot publish over each other
+    concurrency: pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages

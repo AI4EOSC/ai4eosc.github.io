@@ -13,6 +13,9 @@ env:
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
 
+# two quick saves would both try to open the pull request, and the second one would fail
+concurrency: content-pr-${{ github.ref }}
+
 jobs:
   open-pr:
     runs-on: ubuntu-latest
