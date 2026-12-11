@@ -2,18 +2,23 @@ import { defineCollection } from "astro:content";
 import { z } from "zod";
 import { glob } from "astro/loaders";
 
+// Pages CMS saves an empty date as ""
+const optionalDate = z
+	.union([z.literal("").transform(() => undefined), z.coerce.date()])
+	.optional();
+
 const stories = defineCollection({
 	loader: glob({ pattern: "[!_]*.md", base: "./src/content/stories" }),
 	schema: z.object({
 		title: z.string(),
 		type: z.string(),
-		date: z.date(),
+		date: z.coerce.date(),
 		excerpt: z.string(),
 		icon: z.string().optional(),
 		image: z.string().optional(),
 		externalUrl: z.url().optional(),
-		eventStart: z.date().optional(),
-		eventEnd: z.date().optional(),
+		eventStart: optionalDate,
+		eventEnd: optionalDate,
 	}),
 });
 
