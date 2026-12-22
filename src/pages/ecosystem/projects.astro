@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 const entries = await getCollection('projects');
 const endYear = (period?: string) => parseInt(period?.split('–').at(-1) ?? '9999');
 const items = entries
-  .sort((a, b) => endYear(a.data.period) - endYear(b.data.period))
+  .sort((a, b) => endYear(b.data.period) - endYear(a.data.period))
   .map(e => ({ id: e.id, ...e.data }));
 
 const logoUrls = import.meta.glob<string>(
