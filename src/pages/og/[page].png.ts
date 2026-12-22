@@ -10,6 +10,7 @@ const PAGES: { page: string; title: string; subtitle: string; theme: ThemeKey }[
   { page: 'projects',    title: 'Ecosystem Projects',     subtitle: 'EU-funded projects that build and extend the platform',    theme: 'blue'  },
   { page: 'gateways',    title: 'Gateways',               subtitle: 'Domain-specific deployments of the AI4EOSC platform',     theme: 'teal'  },
   { page: 'communities', title: 'Scientific Communities', subtitle: 'Research domains using AI4EOSC across Europe',            theme: 'pink'  },
+  { page: 'newsletter',  title: 'AI4EOSC Newsletter',     subtitle: 'Stay up to date with AI4EOSC platform and ecosystem news', theme: 'teal'  },
   { page: 'contact',     title: 'Get in touch',           subtitle: 'Contact the AI4EOSC team',                                theme: 'blue'  },
   { page: 'faq',         title: 'FAQ',                    subtitle: 'Frequently asked questions about the platform',           theme: 'pink'  },
   { page: 'privacy-policy', title: 'Privacy Policy',      subtitle: 'How AI4EOSC collects, uses and protects your personal data', theme: 'black' },

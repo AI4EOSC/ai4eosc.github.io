@@ -12,6 +12,8 @@ columns:
             href: /products
           - label: Stories
             href: /stories
+          - label: Newsletter
+            href: /newsletter
     - title: Ecosystem
       links:
           - label: Projects

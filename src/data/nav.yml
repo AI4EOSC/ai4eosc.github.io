@@ -23,6 +23,8 @@ links:
             hoverGradient: green
     - label: Stories
       href: /stories
+    - label: Newsletter
+      href: /newsletter
     - label: Support
       dropdown:
           - label: Contact

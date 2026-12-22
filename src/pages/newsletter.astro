@@ -1,0 +1,444 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { getCollection } from 'astro:content';
+import '../styles/story-card.css';
+
+// External subscription form (eo.page). Keep this in one place so it's easy to swap.
+const SUBSCRIBE_URL = 'https://ai4eosc-digest.eo.page/subscribe';
+
+// Projects that contribute news to the newsletter, in display order.
+const NEWSLETTER_PROJECTS = ['fluid-ai', 'eosc-arena', 'genai4earth'];
+
+const projectEntries = await getCollection('projects');
+const logoUrls = import.meta.glob<string>('../assets/logos/*', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const newsletterProjects = NEWSLETTER_PROJECTS
+  .map((id) => projectEntries.find((e) => e.id === id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e))
+  .map((e) => ({
+    title: e.data.title,
+    tagline: e.data.tagline,
+    logo: logoUrls[`../assets/logos/${e.data.logo}`] ?? '',
+    url: e.data.url,
+  }));
+
+// Latest published newsletter issues (stories of type "Newsletter"), newest first.
+const newsletterStories = (await getCollection('stories'))
+  .filter((s) => s.data.type === 'Newsletter')
+  .toSorted((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+---
+
+<Layout
+  title="Newsletter — AI4EOSC Initiative"
+  description="Subscribe to the AI4EOSC newsletter for regular updates on platform releases, ecosystem projects, new gateways and community news across the European Open Science Cloud."
+  ogImage="/og/newsletter.png"
+>
+  <PageHero
+    theme="teal"
+    breadcrumb="Newsletter"
+    title="Stay up to date with AI4EOSC"
+    description="A periodic digest of what's happening across the AI4EOSC initiative: platform developments, ecosystem highlights and community news."
+  />
+
+  <div class="section-label">
+    <div class="container">Newsletter</div>
+  </div>
+
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="section-card">
+        <div class="newsletter-intro reveal">
+          <h2>What you'll receive</h2>
+          <p>
+            The AI4EOSC newsletter is a lightweight way to keep track of the initiative
+            without following every channel. Each issue brings together the most relevant
+            updates from across the AI4EOSC ecosystem and from the projects that feed
+            into the digest.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <div class="value-card reveal">
+            <div class="value-icon icon-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <h3>Platform updates</h3>
+            <p>New AI services, infrastructure releases and platform improvements as they ship.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-icon icon-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3>Ecosystem &amp; gateways</h3>
+            <p>Progress from EU-funded projects, domain gateways and the communities building on AI4EOSC.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-icon icon-pink">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Community news</h3>
+            <p>Events, workshops and milestones from the open-science AI community in the EOSC.</p>
+          </div>
+        </div>
+
+        <div class="sources">
+          <div class="sources-label reveal">
+            <h2>News sources</h2>
+            <p>
+              Each issue draws on news from the whole AI4EOSC ecosystem, with dedicated
+              updates from these three projects:
+            </p>
+          </div>
+          <div class="sources-grid">
+            {newsletterProjects.map((project) => (
+              <a class="source-card reveal" href={project.url} target="_blank" rel="noopener noreferrer">
+                <span class="source-logo-wrap"><img src={project.logo} alt={project.title} loading="lazy" decoding="async" /></span>
+                <span class="source-title">{project.title}</span>
+                <span class="source-tagline">{project.tagline}</span>
+                <span class="source-link" aria-hidden="true">
+                  Project site
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {newsletterStories.length > 0 && (
+          <div class="latest-newsletters">
+            <div class="latest-newsletters-head reveal">
+              <h2>Last newsletters</h2>
+              <a class="all-link" href="/stories">All stories</a>
+            </div>
+            <div class="latest-newsletters-grid">
+              {newsletterStories.map((story) => (
+                <a
+                  class="story-card has-image reveal"
+                  href={story.data.externalUrl ?? `/stories/${story.id}`}
+                  {...(story.data.externalUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <div class="image">
+                    {story.data.image
+                      ? <img src={story.data.image} alt="" loading="lazy" />
+                      : <div class="placeholder" aria-hidden="true">
+                          <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M7 8h10M7 12h10M7 16h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                    }
+                  </div>
+                  <div class="body">
+                    <div class="meta">
+                      <span class="tag">{story.data.type}</span>
+                      <span class="dot" aria-hidden="true"></span>
+                      <span class="date">
+                        {story.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                    </div>
+                    <h4>{story.data.title}</h4>
+                    <p>{story.data.excerpt}</p>
+                    <span class="read-link">{story.data.externalUrl ? 'Read the issue' : 'Read story'}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="subscribe-block reveal">
+          <div class="subscribe-text">
+            <h3>Subscribe to the newsletter</h3>
+            <p>
+              Sign up to receive each issue by email. You can unsubscribe at any time —
+              no spam, just what matters.
+            </p>
+          </div>
+          <a class="subscribe-btn" href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
+            Subscribe now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .newsletter-section { padding: 0 0 1.4118rem; }
+
+  .newsletter-intro {
+    padding-bottom: 1.4118rem;
+    margin-bottom: 1.6471rem;
+    border-bottom: 1px solid var(--card-border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .newsletter-intro h2 {
+    font-family: var(--font-headings);
+    font-size: 1.5294rem; font-weight: 600;
+    color: var(--color-neutral-900);
+    margin: 0 0 0.4706rem;
+  }
+
+  .newsletter-intro p {
+    font-size: 0.9412rem; color: var(--color-neutral-500);
+    line-height: 1.65; margin: 0; max-width: 38rem;
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9412rem;
+    margin-bottom: 1.8824rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .value-card {
+    padding: 1.2941rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md, 0.8235rem);
+    background: rgba(0, 0, 0, 0.015);
+  }
+
+  .value-icon {
+    width: 2.4706rem; height: 2.4706rem;
+    border-radius: var(--radius-xs, 0.5882rem);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.8235rem;
+  }
+
+  .icon-teal { background: var(--color-primary-100); color: var(--color-primary-700); }
+  .icon-blue { background: #e6f1fb; color: #185fa5; }
+  .icon-pink { background: #fde8ef; color: #a01848; }
+
+  .value-card h3 {
+    font-family: var(--font-headings);
+    font-size: 1.0588rem; font-weight: 600;
+    color: var(--color-neutral-900);
+    margin: 0 0 0.3529rem;
+  }
+
+  .value-card p {
+    font-size: 0.8824rem; color: var(--color-neutral-500);
+    line-height: 1.6; margin: 0;
+  }
+
+  /* ── Newsletter source projects ─────────────────────── */
+  .sources {
+    margin-bottom: 1.8824rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sources-label {
+    padding-bottom: 1.0588rem;
+    margin-bottom: 1.0588rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .sources-label h2 {
+    font-family: var(--font-headings);
+    font-size: 1.5294rem; font-weight: 600;
+    color: var(--color-neutral-900);
+    margin: 0 0 0.4706rem;
+  }
+
+  .sources-label p {
+    font-size: 0.9412rem; color: var(--color-neutral-500);
+    line-height: 1.65; margin: 0; max-width: 38rem;
+  }
+
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9412rem;
+  }
+
+  .source-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3529rem;
+    padding: 1.2941rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md, 0.8235rem);
+    background: rgba(0, 0, 0, 0.015);
+    text-decoration: none;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .source-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 135, 146, 0.45);
+    box-shadow: 0 4px 20px rgba(0, 135, 146, 0.15);
+  }
+
+  .source-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 3.5294rem;
+    margin-bottom: 0.3529rem;
+  }
+
+  .source-logo-wrap img {
+    height: 2.8235rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .source-title {
+    font-family: var(--font-headings);
+    font-size: 1.0588rem; font-weight: 600;
+    color: var(--color-neutral-900);
+  }
+
+  .source-tagline {
+    font-size: 0.8824rem; color: var(--color-neutral-500);
+    line-height: 1.6;
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2353rem;
+    margin-top: 0.4706rem;
+    font-size: 0.8235rem; font-weight: 600;
+    color: var(--color-primary-600);
+  }
+
+  /* ── Last newsletters ───────────────────────────────── */
+  .latest-newsletters {
+    padding-top: 1.6471rem;
+    border-top: 1px solid var(--card-border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .latest-newsletters-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.9412rem;
+    padding-bottom: 1.0588rem;
+    margin-bottom: 1.0588rem;
+  }
+
+  .latest-newsletters-head h2 {
+    font-family: var(--font-headings);
+    font-size: 1.5294rem; font-weight: 600;
+    color: var(--color-neutral-900);
+    margin: 0;
+  }
+
+  .all-link {
+    font-size: 0.8824rem; font-weight: 600;
+    color: var(--color-primary-600);
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .all-link:hover { opacity: 0.75; }
+
+  .latest-newsletters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9412rem;
+    align-items: stretch;
+  }
+
+  .latest-newsletters-grid .story-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .latest-newsletters-grid .story-card .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .latest-newsletters-grid .story-card p {
+    flex: 1;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .subscribe-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4118rem;
+    padding-top: 1.4118rem;
+    border-top: 1px solid var(--card-border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .subscribe-text h3 {
+    font-family: var(--font-headings);
+    font-size: 1.2941rem; font-weight: 600;
+    color: var(--color-neutral-900);
+    margin: 0 0 0.2353rem;
+  }
+
+  .subscribe-text p {
+    font-size: 0.9412rem; color: var(--color-neutral-500);
+    line-height: 1.6; margin: 0; max-width: 34rem;
+  }
+
+  .subscribe-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4706rem;
+    border-radius: var(--radius-pill);
+    padding: 0.8235rem 1.6471rem;
+    font-size: 0.9412rem; font-weight: 600;
+    color: #ffffff;
+    background: var(--gradient-primary);
+    text-decoration: none;
+    box-shadow: var(--glow-primary-sm, 0 4px 14px rgba(0, 135, 146, 0.3));
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+
+  .subscribe-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 900px) {
+    .value-grid { grid-template-columns: 1fr; }
+    .sources-grid { grid-template-columns: 1fr; }
+    .latest-newsletters-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .subscribe-block {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
