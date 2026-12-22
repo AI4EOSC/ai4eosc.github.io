@@ -1,0 +1,30 @@
+type: extension
+status: new
+title: GreenDIGIT
+tagline: Greener Future Digital Research Infrastructures.
+description: GreenDIGIT develops reusable solutions to cut the energy use and environmental footprint of digital research infrastructures, covering service provisioning, monitoring, resource management and job scheduling. On the AI4EOSC platform the project added energy and environmental impact monitoring and improved green scheduling of workloads.
+logo: greendigit.png
+outputs:
+    - Energy and environmental impact monitoring
+    - Green scheduling
+    - Energy-optimised resource management
+    - Reusable green-computing solutions
+funding: 4938972.50
+grant: "No. 101131207"
+programme: Horizon Europe
+period: "2024 – 2027"
+lead: UvA
+partners:
+    - EGI
+    - EBRAINS
+    - CESNET
+    - CNR
+    - CNRS
+    - CSIC
+    - Sorbonne University
+    - TUM
+    - UThess
+    - ICB-PAU
+    - CNIT
+url: https://greendigit-project.eu
+grantUrl: https://cordis.europa.eu/project/id/101131207
