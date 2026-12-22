@@ -7,18 +7,24 @@ const items = [
     title: 'Products and services',
     iconId: 'products',
     description: 'Open-source software for training, serving and cataloguing AI models, specially built for EOSC.',
+    href: '/products',
+    linkLabel: 'Explore products',
   },
   {
     step: '02',
     title: 'Ecosystem',
     iconId: 'ecosystem',
     description: 'A network of EU-funded projects and scientific communities that extend and use the platform: from EOSC-ARENA and FLUID-AI4EOSC to domain-specific research groups across Europe.',
+    href: '/ecosystem/projects',
+    linkLabel: 'Explore the ecosystem',
   },
   {
     step: '03',
     title: 'Communities',
     iconId: 'gateways',
     description: 'Domain-specific model catalogs giving researchers direct access to AI tools in their research communities: iMagine for marine science, AI4Life for bio-informatics research, and more.',
+    href: '/ecosystem/communities',
+    linkLabel: 'Explore communities',
   },
 ];
 
@@ -61,6 +67,12 @@ const icons: Record<string, string> = {
             </div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
+            <a class="item-link" href={item.href}>
+              {item.linkLabel}
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
           </div>
         ))}
       </div>
@@ -145,10 +157,26 @@ const icons: Record<string, string> = {
   }
 
   p {
-    margin: 0;
+    margin: 0 0 1.0588rem;
     font-size: 0.9412rem;
     line-height: 1.65;
     color: var(--color-neutral-500);
+  }
+
+  .item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3529rem;
+    font-size: 0.9412rem;
+    font-weight: 600;
+    color: var(--color-primary-600);
+    text-decoration: none;
+    transition: gap var(--transition-fast), opacity 0.15s ease;
+  }
+
+  .item-link:hover {
+    gap: 0.5882rem;
+    opacity: 0.8;
   }
 
   /* ── Responsive ──────────────────────────────────────────────── */
