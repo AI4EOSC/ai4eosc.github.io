@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 const projectEntries = await getCollection('projects');
 const endYear = (period?: string) => parseInt(period?.split('–').at(-1) ?? '9999');
-const projectsData = { items: projectEntries.sort((a, b) => endYear(a.data.period) - endYear(b.data.period)).map(e => ({ id: e.id, ...e.data })) };
+const projectsData = { items: projectEntries.sort((a, b) => endYear(b.data.period) - endYear(a.data.period)).map(e => ({ id: e.id, ...e.data })) };
 
 const communityEntries = await getCollection('communities');
 const communitiesData = { items: communityEntries.sort((a, b) => a.data.title.localeCompare(b.data.title)).map(e => ({ id: e.id, ...e.data })) };
@@ -24,7 +24,7 @@ const typeLabel: Record<string, string> = {
 
 const statusLabel: Record<string, string> = {
   active:        'Active',
-  new:           'New',
+  new:           'Ongoing',
   finished:      'Completed',
   'coming-soon': 'Coming soon',
 };
